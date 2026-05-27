@@ -1,40 +1,41 @@
-# Tanner Nelson Developer Portfolio
+# 💼 Tanner Nelson's Master-Level Electrical Engineering Portfolio
 
-A premium, interactive developer portfolio. Exhibits active smart home projects, ESP-IDF hardware codebases, web portals, and system designs.
-
----
-
-## 🚀 Key Features
-* Tailored custom software architecture optimized for NelsonServer.
-* Robust configuration models with clean environment variable fallback systems.
-* Seamless integration with self-hosted bare repository networks and off-site cloud backups.
+The professional electrical engineering portfolio of **Tanner Nelson**. Showcases academic projects, embedded controller architectures, custom VLSI pedaling layouts, and system telemetry dashboards.
 
 ---
 
-## 🛠️ Technology Stack
-* **Core**: HTML5, Futuristic Glassmorphic CSS, Scroll-animations, Responsive nodes
-* **Environment**: Linux Server deployment compatibility.
+## 🔬 Core Features & Architecture
+### 🌟 Portfolio highlights
+* **Interactive Engineering Grid**: Showcases project details, CAD schematics, and links to actual code repositories (e.g. Analog VLSI Distortion Pedals, Morse Receivers, and the SNUFF fire fighting robot).
+* **Master's Academic Timeline**: Tracks Tanner's progress at Weber State University, including his B.S. in Electrical Engineering (August 2019) and anticipated Master's degree (April 2026).
+* **Glassmorphic UI Canvas**: Sleek, modern responsive design featuring responsive project cards and direct contact links.
 
 ---
 
-## 📦 Local Installation & Setup
-
-1. Serve locally: `python3 -m http.server 8000`
-2. Inspect custom project cards and details.
+## 🛠️ Technology Stack & Environment
+* **Core Technologies**: Flask (Python), HTML5, CSS3, Jinja templates
+* **Deployment Workspace**: NelsonServer private self-hosted infrastructure.
 
 ---
 
-## 📡 NelsonServer Dual-Push Deployment Configuration
+## 📦 Setup & Local Installation
+1. Install Flask package: `pip install flask`
+2. Start portfolio website server: `python3 portfolio.py`
+3. View project cards and resume grids in your web browser.
 
-This repository is configured with **automatic local & cloud synchronization**! 
+---
 
-* **Local bare repository**: `/srv/git/portfolio.git`
-* **GitHub remote**: `git@github.com:TannerNelson16/portfolio.git`
+## 📡 NelsonServer Dual-Push Configuration
 
-### Secure Dual-Push
-Whenever you run `git push origin`, it instantly and securely uploads your commits to **both** your local private bare repository on NelsonServer and your off-site GitHub account in a single step!
+This repository is permanently configured with a dual-remote pipeline:
+* **Local Bare Server Repository**: `/srv/git/portfolio.git`
+* **GitHub Repository**: `git@github.com:TannerNelson16/portfolio.git`
 
+### Unified Push
+Whenever you make commits, a single:
 ```bash
 git push origin main
 ```
-*Your secrets, `.env` config credentials, and local databases are protected locally in your `.gitignore` shield, ensuring only clean source code reaches GitHub.*
+instantly synchronizes your codebase with **both** your local private server and your GitHub account at the same time!
+
+*All private configuration credentials (`.env`), databases, and large media files are completely isolated locally via `.gitignore` shields, ensuring only pristine source code reaches GitHub.*
