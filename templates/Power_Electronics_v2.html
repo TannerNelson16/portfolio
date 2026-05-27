@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Power Electronics | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Master's Course Project</p>
+        <h1>Power Electronics: Forward Converter</h1>
+        <p>Design and analysis materials for a forward converter, including circuit snapshots and supporting documentation.</p>
+        <div class="button-row">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block report-pages">
+    <h2 class="section-title">Report Pages</h2>
+    <div class="gallery-grid">
+        <figure class="gallery-item"><img src="/static/6900-1.png" alt="Power electronics page 1"></figure>
+        <figure class="gallery-item"><img src="/static/6900-2.png" alt="Power electronics page 2"></figure>
+        <figure class="gallery-item"><img src="/static/6900-3.png" alt="Power electronics page 3"></figure>
+        <figure class="gallery-item"><img src="/static/6900-4.png" alt="Power electronics page 4"></figure>
+    </div>
+</section>
+{% endblock %}

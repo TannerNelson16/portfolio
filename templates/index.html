@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Electrical Engineering Portfolio</p>
+        <h1>Tanner Nelson</h1>
+        <p>Master's-level project portfolio focused on sensor systems, embedded controls, instrumentation, and applied hardware prototyping.</p>
+        <p>B.S. in Electrical Engineering, Weber State University (ABET-accredited), August 2019.</p>
+        <p>M.S. in Electrical Engineering, Weber State University (ABET-accredited), anticipated April 2026.</p>
+        <div class="button-row">
+            <a href="{{ url_for('resume') }}" class="btn btn-primary">View Resume</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">Get In Touch</a>
+            <a href="https://github.com/TannerNelson16" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View GitHub</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Master's Course Projects</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3><a href="{{ url_for('project1') }}">Analog VLSI</a></h3>
+            <p>Electric guitar distortion pedal designed in VLSI.</p>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('project2') }}">Robotics: SNUFF</a></h3>
+            <p>Self-activating Network Utilizing Fire Fighter robot platform.</p>
+            <div class="link-row">
+                <a href="https://github.com/TannerNelson16/SNUFF" class="link-chip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('project3') }}">Sensors & Instrumentation</a></h3>
+            <p>Air particulate monitoring concept and system integration.</p>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('Power_Electronics') }}">Power Electronics</a></h3>
+            <p>Forward converter design and simulation package.</p>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('Fiber_Optical_Communication') }}">Fiber Optical Communication</a></h3>
+            <p>Morse code optical receiver with signal interpretation flow.</p>
+            <div class="link-row">
+                <a href="https://github.com/TannerNelson16/morse_code_optical_receiver" class="link-chip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('Image_Processing') }}">Image Processing</a></h3>
+            <p>Ultrasound speckle reduction replication study.</p>
+            <div class="link-row">
+                <a href="https://github.com/TannerNelson16/ultrasound_speckle_reduction" class="link-chip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Master's Final Project</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3><a href="{{ url_for('resume') }}">Professional Resume</a></h3>
+            <p>Review qualifications, project experience, and technical background in a single PDF view.</p>
+            <div class="link-row">
+                <a href="{{ url_for('resume') }}" class="link-chip">View Resume</a>
+                <a href="{{ url_for('static', filename='resume_2026.pdf') }}" class="link-chip" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            </div>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('masters_final_project') }}">IntelliKeep Platform</a></h3>
+            <p>BLE-based asset tracking platform using presence detection via a base station, with SaaS-style dashboard workflows.</p>
+            <div class="link-row">
+                <a href="{{ url_for('masters_final_project') }}" class="link-chip">Project Details</a>
+                <a href="https://intellikeep.net" class="link-chip" target="_blank" rel="noopener noreferrer">Live Site</a>
+                <a href="https://intellikeep.net/progress" class="link-chip" target="_blank" rel="noopener noreferrer">Progress</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Industry Projects</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3><a href="{{ url_for('project4') }}">Alphalab Inc.</a></h3>
+            <p>Duct-mounted ion counter and magnetic field sensor development work.</p>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('project5') }}">Lockheed Martin</a></h3>
+            <p>Upgraded ICBM system test console for the Mk21 RV platform.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Personal Projects</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3><a href="{{ url_for('project6') }}">Garden Sensor</a></h3>
+            <p>Multi-sensor unit for monitoring critical soil conditions.</p>
+            <div class="link-row">
+                <a href="https://github.com/TannerNelson16/garden_sensor" class="link-chip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('project7') }}">Sprinkler Controller</a></h3>
+            <p>Low-cost, highly integrable smart sprinkler control for up to ten zones.</p>
+            <div class="link-row">
+                <a href="https://github.com/TannerNelson16/sprinkler_controller" class="link-chip" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://intellidwell.net/sprinklercontroller" class="link-chip" target="_blank" rel="noopener noreferrer">Product Page</a>
+            </div>
+        </article>
+        <article class="card">
+            <h3><a href="{{ url_for('project8') }}">Smart Bird House</a></h3>
+            <p>Motion-triggered camera setup with bird species recognition goals.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

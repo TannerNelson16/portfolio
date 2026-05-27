@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Image Processing | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Master's Course Project</p>
+        <h1>Image Processing</h1>
+        <p>Replication study on ultrasound speckle reduction methods and output comparison.</p>
+        <div class="button-row">
+            <a href="https://github.com/TannerNelson16/ultrasound_speckle_reduction" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Project GitHub</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block report-pages">
+    <h2 class="section-title">Report Pages</h2>
+    <div class="gallery-grid">
+        <figure class="gallery-item"><img src="/static/Image_Processing-1.png" alt="Image processing page 1"></figure>
+        <figure class="gallery-item"><img src="/static/Image_Processing-2.png" alt="Image processing page 2"></figure>
+        <figure class="gallery-item"><img src="/static/Image_Processing-3.png" alt="Image processing page 3"></figure>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Sensors and Instrumentation | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Master's Course Project</p>
+        <h1>Sensors and Instrumentation</h1>
+        <p>Air particulate monitoring concept focused on practical sensing architecture, reliable data capture, and deployable measurement strategy.</p>
+        <div class="button-row">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Project Summary</h2>
+    <ul class="meta-list">
+        <li>Selected sensor approach for particulate detection based on expected environment and signal quality.</li>
+        <li>Designed signal-conditioning and acquisition flow to improve consistency and reduce noise impact.</li>
+        <li>Outlined calibration and validation steps for trustworthy trend monitoring over time.</li>
+        <li>Evaluated integration path with embedded controllers and low-power logging workflows.</li>
+        <li>Considered packaging and deployment factors for field-ready operation.</li>
+    </ul>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Technical Highlights</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>Measurement Quality</h3>
+            <p>Addressed repeatability and data confidence through practical instrumentation choices.</p>
+        </article>
+        <article class="card">
+            <h3>System Integration</h3>
+            <p>Connected sensing, processing, and logging into a coherent monitoring workflow.</p>
+        </article>
+        <article class="card">
+            <h3>Deployment Focus</h3>
+            <p>Prioritized realistic field use, maintainability, and accessible operation.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

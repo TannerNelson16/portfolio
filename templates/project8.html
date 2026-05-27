@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Bird House | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Personal Project</p>
+        <h1>Smart Bird House</h1>
+        <p>Bird house concept combining motion-triggered capture and species-recognition goals, designed for practical outdoor monitoring.</p>
+        <div class="button-row">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Project Summary</h2>
+    <ul class="meta-list">
+        <li>Designed an enclosure-aware monitoring concept for non-intrusive wildlife observation.</li>
+        <li>Uses motion-triggered capture to reduce unnecessary processing and storage usage.</li>
+        <li>Targets lightweight bird-species recognition for useful and interpretable output.</li>
+        <li>Accounts for environmental variables such as lighting, weather, and power limitations.</li>
+        <li>Built as a platform that can evolve with improved recognition models over time.</li>
+    </ul>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Technical Highlights</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>Capture Pipeline</h3>
+            <p>Event-based capture flow designed to focus computation on relevant activity.</p>
+        </article>
+        <article class="card">
+            <h3>Recognition Goals</h3>
+            <p>Structured toward practical species identification with room for model upgrades.</p>
+        </article>
+        <article class="card">
+            <h3>Outdoor Reliability</h3>
+            <p>Considers enclosure constraints, power budget, and operation in variable conditions.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

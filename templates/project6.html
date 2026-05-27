@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Garden Sensor | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Personal Project</p>
+        <h1>Garden Sensor</h1>
+        <p>Multi-sensor soil monitoring platform designed to track core garden conditions and provide practical, actionable data for day-to-day plant care.</p>
+        <div class="button-row">
+            <a href="https://github.com/TannerNelson16/garden_sensor" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Project GitHub</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Project Summary</h2>
+    <ul class="meta-list">
+        <li>Integrated key environmental sensors into a compact embedded monitoring node.</li>
+        <li>Focused on measuring soil conditions that directly influence watering and plant stress.</li>
+        <li>Designed the hardware/software stack for affordable deployment and straightforward maintenance.</li>
+        <li>Structured outputs to be understandable for routine gardening decisions.</li>
+        <li>Positioned the platform for future automation and closed-loop control integration.</li>
+    </ul>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Technical Highlights</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>Embedded Monitoring</h3>
+            <p>Combined sensor interfaces and controller logic into a practical field unit.</p>
+        </article>
+        <article class="card">
+            <h3>Data Utility</h3>
+            <p>Prioritized outputs that map to clear actions, not just raw telemetry.</p>
+        </article>
+        <article class="card">
+            <h3>Scalable Direction</h3>
+            <p>Built with extension in mind for additional sensors and automation features.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

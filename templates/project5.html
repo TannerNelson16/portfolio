@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Lockheed Martin | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Industry Project</p>
+        <h1>Lockheed Martin</h1>
+        <p>System test console upgrade work supporting Mk21 RV ICBM program workflows, with attention to reliability, maintainability, and operational clarity.</p>
+        <div class="button-row">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Project Summary</h2>
+    <ul class="meta-list">
+        <li>Contributed to modernization of test-console capabilities for system-level validation tasks.</li>
+        <li>Improved execution flow and usability for repeatable testing in a controlled environment.</li>
+        <li>Supported reliability-focused updates aimed at reducing operational friction.</li>
+        <li>Worked within rigorous review and documentation expectations common to high-assurance systems.</li>
+        <li>Helped maintain continuity between legacy process requirements and updated implementation.</li>
+    </ul>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Technical Highlights</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>Console Modernization</h3>
+            <p>Supported updates that improved capability while preserving critical test intent.</p>
+        </article>
+        <article class="card">
+            <h3>Reliability and Process</h3>
+            <p>Focused on dependable behavior and consistent execution in repeat test scenarios.</p>
+        </article>
+        <article class="card">
+            <h3>Assurance Context</h3>
+            <p>Delivered work under strict engineering controls and thorough verification culture.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

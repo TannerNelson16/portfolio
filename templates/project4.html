@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Alphalab Inc. | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Industry Project</p>
+        <h1>Alphalab Inc.</h1>
+        <p>Applied hardware engineering work across a duct-mounted ion counter and magnetic field sensing systems, with focus on reliable behavior in real operating conditions.</p>
+        <div class="button-row">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Project Summary</h2>
+    <ul class="meta-list">
+        <li>Supported hardware development for sensing systems used in airflow and environmental contexts.</li>
+        <li>Participated in iterative prototype tuning for electrical performance and mechanical fit.</li>
+        <li>Helped evaluate sensor response stability under realistic deployment constraints.</li>
+        <li>Contributed to documentation and test feedback loops across design iterations.</li>
+        <li>Aligned design decisions with practical production and serviceability concerns.</li>
+    </ul>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Technical Highlights</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>Sensor Hardware</h3>
+            <p>Worked on physical sensing subsystems and supporting electronics for robust operation.</p>
+        </article>
+        <article class="card">
+            <h3>Validation and Tuning</h3>
+            <p>Used test results to guide refinement of response behavior and practical reliability.</p>
+        </article>
+        <article class="card">
+            <h3>Cross-Discipline Delivery</h3>
+            <p>Integrated electrical, mechanical, and deployment realities into implementable solutions.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

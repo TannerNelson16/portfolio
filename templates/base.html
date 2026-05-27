@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+    <title>{% block title %}Portfolio | Tanner Nelson{% endblock %}</title>
+</head>
+<body>
+    <div class="page-wrap">
+        <header class="topbar">
+            <div class="brand-group">
+                <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Tanner Nelson profile photo" class="logo-mark" id="profile-trigger" role="button" tabindex="0" aria-label="Open larger profile image">
+                <img src="/static/wsulogo.svg" alt="Weber State University logo" class="wsu-mark">
+            </div>
+            <nav class="top-links">
+                <a href="{{ url_for('index') }}" class="pill-link">Home</a>
+                <a href="{{ url_for('resume') }}" class="pill-link">Resume</a>
+                <a href="{{ url_for('contact') }}" class="pill-link">Contact</a>
+                <a href="https://github.com/TannerNelson16" class="pill-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer class="site-footer">
+            Contact: <a href="mailto:tanner.nelson@intellidwell.net">tanner.nelson@intellidwell.net</a> | 385-209-9874
+        </footer>
+    </div>
+
+    <div class="modal-backdrop" id="profile-modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="Tanner Nelson profile image">
+            <button class="modal-close" id="profile-close" aria-label="Close profile image">&times;</button>
+            <img src="{{ url_for('static', filename='profile.jpg') }}" alt="Tanner Nelson profile photo enlarged" class="modal-image">
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var trigger = document.getElementById("profile-trigger");
+            var modal = document.getElementById("profile-modal");
+            var closeBtn = document.getElementById("profile-close");
+            if (!trigger || !modal || !closeBtn) return;
+
+            function openModal() {
+                modal.classList.add("is-open");
+                modal.setAttribute("aria-hidden", "false");
+            }
+
+            function closeModal() {
+                modal.classList.remove("is-open");
+                modal.setAttribute("aria-hidden", "true");
+            }
+
+            trigger.addEventListener("click", openModal);
+            trigger.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openModal();
+                }
+            });
+            closeBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) closeModal();
+            });
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closeModal();
+            });
+        })();
+    </script>
+</body>
+</html>

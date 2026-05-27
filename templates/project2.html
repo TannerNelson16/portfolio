@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Robotics | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Master's Course Project</p>
+        <h1>Robotics: SNUFF</h1>
+        <p>Self-activating Network Utilizing Fire Fighter system concept, prototype visuals, and implementation snapshots.</p>
+        <div class="button-row">
+            <a href="https://github.com/TannerNelson16/SNUFF" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Project GitHub</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block report-pages">
+    <h2 class="section-title">Report Pages</h2>
+    <div class="gallery-grid">
+        <figure class="gallery-item"><img src="/static/SNUFF_pg1.png" alt="SNUFF project page 1"></figure>
+        <figure class="gallery-item"><img src="/static/SNUFF_pg2.png" alt="SNUFF project page 2"></figure>
+        <figure class="gallery-item"><img src="/static/SNUFF_pg3.png" alt="SNUFF project page 3"></figure>
+        <figure class="gallery-item"><img src="/static/SNUFF_pg4.png" alt="SNUFF project page 4"></figure>
+        <figure class="gallery-item"><img src="/static/SNUFF_pg5.png" alt="SNUFF project page 5"></figure>
+    </div>
+</section>
+{% endblock %}

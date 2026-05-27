@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Analog VLSI | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Master's Course Project</p>
+        <h1>Analog VLSI</h1>
+        <p>Electric guitar distortion pedal designed and analyzed in a VLSI-focused workflow, with emphasis on analog behavior, transfer characteristics, and implementation tradeoffs.</p>
+        <div class="button-row">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Project Summary</h2>
+    <ul class="meta-list">
+        <li>Defined target circuit response for tone shaping, gain structure, and clipping behavior.</li>
+        <li>Mapped design choices to measurable outcomes such as harmonic content and saturation onset.</li>
+        <li>Evaluated biasing and device-level constraints relevant to analog VLSI implementation.</li>
+        <li>Compared design alternatives for signal fidelity, robustness, and practical manufacturability.</li>
+        <li>Documented design assumptions, operating envelope, and expected performance limits.</li>
+    </ul>
+</section>
+
+<section class="section-block">
+    <h2 class="section-title">Technical Highlights</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>Analog Characterization</h3>
+            <p>Tracked gain and nonlinearity behavior to control tonal response and distortion profile.</p>
+        </article>
+        <article class="card">
+            <h3>Design Tradeoffs</h3>
+            <p>Balanced dynamic range, component complexity, and implementation constraints.</p>
+        </article>
+        <article class="card">
+            <h3>Engineering Documentation</h3>
+            <p>Captured rationale and validation results in a format suitable for review and iteration.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

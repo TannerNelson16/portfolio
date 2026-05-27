@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Resume | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Professional Profile</p>
+        <h1>Resume</h1>
+        <p>Review my current resume directly on the page, or open the PDF in a separate tab for full-page viewing.</p>
+        <div class="button-row">
+            <a href="{{ url_for('static', filename='resume_2026.pdf') }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            <a href="{{ url_for('static', filename='resume_2026.pdf') }}" class="btn btn-secondary" download>Download Resume</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block resume-section">
+    <h2 class="section-title">Tanner Nelson Resume</h2>
+    <div class="resume-viewer" data-pdf-url="{{ url_for('static', filename='resume_2026.pdf') }}">
+        <div class="resume-toolbar">
+            <button type="button" id="resume-prev" class="resume-control">Previous</button>
+            <button type="button" id="resume-next" class="resume-control">Next</button>
+            <button type="button" id="resume-zoom-out" class="resume-control">-</button>
+            <button type="button" id="resume-zoom-in" class="resume-control">+</button>
+            <span class="resume-status" id="resume-status" aria-live="polite">Loading resume...</span>
+        </div>
+        <div class="resume-canvas-wrap">
+            <canvas id="resume-canvas" class="resume-canvas" aria-label="Resume PDF page"></canvas>
+        </div>
+    </div>
+    <p class="resume-note" id="resume-note">
+        Use the controls to navigate pages and zoom.
+    </p>
+    <p class="resume-note resume-error" id="resume-error" hidden>
+        The embedded viewer could not load. Please use
+        <a href="{{ url_for('static', filename='resume_2026.pdf') }}" target="_blank" rel="noopener noreferrer">Open PDF</a>.
+    </p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    (function () {
+        var viewer = document.querySelector(".resume-viewer");
+        if (!viewer || typeof pdfjsLib === "undefined") return;
+
+        var pdfUrl = viewer.getAttribute("data-pdf-url");
+        var canvas = document.getElementById("resume-canvas");
+        var statusEl = document.getElementById("resume-status");
+        var errorEl = document.getElementById("resume-error");
+        var noteEl = document.getElementById("resume-note");
+        var prevBtn = document.getElementById("resume-prev");
+        var nextBtn = document.getElementById("resume-next");
+        var zoomOutBtn = document.getElementById("resume-zoom-out");
+        var zoomInBtn = document.getElementById("resume-zoom-in");
+        var ctx = canvas.getContext("2d", { alpha: false });
+
+        var pdfDoc = null;
+        var pageNum = 1;
+        var pageCount = 0;
+        var zoom = 1;
+        var isRendering = false;
+        var pendingPage = null;
+        var resizeTimer = null;
+
+        function updateStatus(text) {
+            statusEl.textContent = text;
+        }
+
+        function updateControls() {
+            prevBtn.disabled = pageNum <= 1;
+            nextBtn.disabled = pageNum >= pageCount;
+            zoomOutBtn.disabled = zoom <= 0.65;
+            zoomInBtn.disabled = zoom >= 1.8;
+        }
+
+        function queueRender(num) {
+            if (isRendering) {
+                pendingPage = num;
+                return;
+            }
+            renderPage(num);
+        }
+
+        async function renderPage(num) {
+            isRendering = true;
+            updateStatus("Rendering page " + num + "...");
+            updateControls();
+
+            try {
+                var page = await pdfDoc.getPage(num);
+                var viewport = page.getViewport({ scale: 1 });
+                var availableWidth = canvas.parentElement.clientWidth - 20;
+                var fitScale = availableWidth / viewport.width;
+                var renderScale = fitScale * zoom;
+                var scaledViewport = page.getViewport({ scale: renderScale });
+
+                var pixelRatio = window.devicePixelRatio || 1;
+                canvas.width = Math.floor(scaledViewport.width * pixelRatio);
+                canvas.height = Math.floor(scaledViewport.height * pixelRatio);
+                canvas.style.width = Math.floor(scaledViewport.width) + "px";
+                canvas.style.height = Math.floor(scaledViewport.height) + "px";
+
+                var renderContext = {
+                    canvasContext: ctx,
+                    viewport: scaledViewport,
+                    transform: pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : null
+                };
+
+                await page.render(renderContext).promise;
+                updateStatus("Page " + pageNum + " of " + pageCount + " | Zoom " + Math.round(zoom * 100) + "%");
+            } catch (error) {
+                errorEl.hidden = false;
+                noteEl.hidden = true;
+                updateStatus("Viewer error");
+            } finally {
+                isRendering = false;
+                updateControls();
+                if (pendingPage !== null) {
+                    var nextPendingPage = pendingPage;
+                    pendingPage = null;
+                    renderPage(nextPendingPage);
+                }
+            }
+        }
+
+        prevBtn.addEventListener("click", function () {
+            if (pageNum <= 1) return;
+            pageNum -= 1;
+            queueRender(pageNum);
+        });
+
+        nextBtn.addEventListener("click", function () {
+            if (pageNum >= pageCount) return;
+            pageNum += 1;
+            queueRender(pageNum);
+        });
+
+        zoomOutBtn.addEventListener("click", function () {
+            zoom = Math.max(0.65, zoom - 0.1);
+            queueRender(pageNum);
+        });
+
+        zoomInBtn.addEventListener("click", function () {
+            zoom = Math.min(1.8, zoom + 0.1);
+            queueRender(pageNum);
+        });
+
+        window.addEventListener("resize", function () {
+            if (!pdfDoc) return;
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(function () {
+                queueRender(pageNum);
+            }, 140);
+        });
+
+        (async function initViewer() {
+            try {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+                var loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
+                pdfDoc = await loadingTask.promise;
+                pageCount = pdfDoc.numPages;
+                updateControls();
+                queueRender(pageNum);
+            } catch (error) {
+                errorEl.hidden = false;
+                noteEl.hidden = true;
+                updateStatus("Unable to load viewer");
+            }
+        })();
+    })();
+</script>
+{% endblock %}

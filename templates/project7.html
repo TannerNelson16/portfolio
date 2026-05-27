@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Sprinkler Controller | Tanner Nelson{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Personal Project</p>
+        <h1>Sprinkler Controller</h1>
+        <p>Low-cost and integration-friendly smart sprinkler controller architecture supporting up to ten zones.</p>
+        <div class="button-row">
+            <a href="https://github.com/TannerNelson16/sprinkler_controller" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Project GitHub</a>
+            <a href="https://intellidwell.net/sprinklercontroller" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Product Page</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block report-pages">
+    <h2 class="section-title">Report Pages</h2>
+    <div class="gallery-grid">
+        <figure class="gallery-item"><img src="/static/Sprinkler_controller-1.png" alt="Sprinkler controller screenshot 1"></figure>
+        <figure class="gallery-item"><img src="/static/Sprinkler_controller-2.png" alt="Sprinkler controller screenshot 2"></figure>
+        <figure class="gallery-item"><img src="/static/Sprinkler_controller-3.png" alt="Sprinkler controller screenshot 3"></figure>
+    </div>
+</section>
+{% endblock %}
